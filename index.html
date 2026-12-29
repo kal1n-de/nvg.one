@@ -6279,8 +6279,10 @@ html[data-mart] body.nvg-mart[data-page] #main .legal-detail-line+.legal-detail-
     --j-font:Tahoma,"Segoe UI",Arial,sans-serif;
     --j-round:0px;--j-frame:0px;
     --j-edge:var(--fieldEdge);
-    --j-key:var(--desk-raised);--j-compact:var(--desk-raised);
-    --j-press:var(--desk-sunken);--j-lift:var(--desk-raised);--j-panel:none;
+    --j-key:var(--desk-raised),0 2px 0 rgb(15 25 30 / .16),0 5px 10px -3px rgb(15 25 30 / .20);
+    --j-compact:var(--desk-raised),0 2px 4px rgb(15 25 30 / .14);
+    --j-press:var(--desk-sunken);--j-lift:var(--desk-raised),0 3px 0 rgb(15 25 30 / .18),0 7px 12px -4px rgb(15 25 30 / .26);
+    --j-panel:0 4px 12px -3px rgb(15 25 30 / .21);
     --j-tint:var(--desk-hover);--j-tint-ink:var(--desk-feedback-ink);
   }
   html[data-theme=signal] {
@@ -6924,7 +6926,7 @@ html[data-mart] body.nvg-mart[data-page] #main .legal-detail-line+.legal-detail-
   #main .nvg-guide-author {background:none!important;box-shadow:none!important;border:none!important;padding:0!important;display:inline-flex!important;align-items:center!important;min-height:42px!important;font:400 15px/1.35 var(--j-font)!important;color:var(--link)!important}
   #main :is(.pb-cases,.lg-regions,.pb-pairs,.nvg-guide-related,.pb-related,.flow-options,.task-answers,.task-menu) {
     display:grid!important;align-items:stretch!important;gap:var(--j-gap)!important;
-    grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))!important;
+    grid-template-columns:repeat(var(--reader-cols,1),minmax(0,1fr))!important;
     padding:0!important;min-width:0!important;
   }
   #main :is(.pb-cases,.lg-regions) {margin:16px 0!important}
@@ -6935,7 +6937,7 @@ html[data-mart] body.nvg-mart[data-page] #main .legal-detail-line+.legal-detail-
     min-height:54px!important;padding:13px 15px!important;margin:0!important;
     font:400 17px/1.34 var(--j-font)!important;color:var(--j-ink)!important;
     background:var(--j-fill,var(--tile))!important;border:1px solid var(--j-edge)!important;
-    border-radius:var(--j-round)!important;box-shadow:var(--j-compact)!important;
+    border-radius:var(--j-round)!important;box-shadow:var(--j-key)!important;
     text-decoration:none!important;text-align:left!important;transform:none!important;
     white-space:normal!important;width:100%!important;min-width:0!important;
   }
@@ -6946,7 +6948,7 @@ html[data-mart] body.nvg-mart[data-page] #main .legal-detail-line+.legal-detail-
   }
   #main .pb-entry:has(small) strong {font-weight:600!important}
   #main .pb-entry small {font:400 15px/1.4 var(--j-font)!important;color:var(--muted)!important;white-space:normal!important}
-  #main .pb-entry svg,#main :is(.nvg-guide-chapter,.nvg-guide-references)>summary svg {
+  #main .pb-entry > svg,#main :is(.nvg-guide-chapter,.nvg-guide-references)>summary svg {
     height:18px!important;width:18px!important;stroke-width:1.35!important;color:var(--j-icon)!important;flex:0 0 18px!important;
   }
   #main .pb-entry:is([data-nvg-over],:focus-visible) {
@@ -6963,7 +6965,7 @@ html[data-mart] body.nvg-mart[data-page] #main .legal-detail-line+.legal-detail-
   #main [data-guide-expand] {font-size:15px!important;text-decoration:none!important}
   #main :is(.nvg-guide-chapter,.nvg-guide-references,.nvg-faq-folder,.lg-detail,.pb-long,.directory-fold,.book-section,.material-origin,.nvg-page-contents,.ref-row) {
     background:var(--surface)!important;border:1px solid var(--j-edge)!important;
-    border-radius:var(--j-round)!important;box-shadow:var(--j-compact)!important;overflow:clip!important;
+    border-radius:var(--j-round)!important;box-shadow:var(--j-key)!important;overflow:clip!important;
     margin-block:var(--j-gap)!important;
   }
   #main :is(.nvg-guide-chapter,.nvg-guide-references,.nvg-faq-folder,.lg-detail,.pb-long,.directory-fold,.book-section,.material-origin,.nvg-page-contents,.ref-row)>summary {
@@ -7050,12 +7052,7 @@ html[data-mart] body.nvg-mart[data-page] #main .legal-detail-line+.legal-detail-
   #main .mart-placeholder {color:var(--ink)!important;font-weight:600!important}
   #main .template-fieldset {max-height:none!important;overflow:visible!important;position:static!important}
   #main .template-fieldset h2:first-child {margin-top:0!important}
-  #main .pb-cases .pb-entry:has(small) > span {align-self:start!important}
   #main .pb-cases .pb-entry .template-language {margin-top:auto!important}
-  @container nvg-content (min-width:660px) {
-    #main nav.pb-cases[aria-label="Памятки сообщества"] .pb-entry strong {min-height:2.7em!important}
-    #main .pb-cases .pb-entry:has(small)>span {align-self:stretch!important}
-  }
   #main .template-language {font-size:14px!important;color:var(--link)!important}
   #main .doc-tools {
     display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,216px),1fr))!important;
@@ -7118,6 +7115,470 @@ html[data-mart] body.nvg-mart[data-page] #main .legal-detail-line+.legal-detail-
     #main .nvg-guide-heading {gap:6px!important}
     #main .nvg-guide-heading h2 {font-size:18px!important}
     #main [data-guide-expand] {font-size:14px!important;padding:8px!important}
+  }
+ }
+}
+
+/* The June reader shares its surfaces and touch targets with the home directory.
+   Always size from the available column, including with the side menu open. */
+@layer june {
+ @media screen {
+  html[data-template=june] {
+    --reader-pad:16px;
+    --reader-row:52px;
+    --reader-stack:22px;
+  }
+  html[data-template=june][data-theme=desktop][data-mode=dark] {
+    --j-key:var(--desk-raised),0 2px 0 #0005,0 6px 10px -3px #0008;
+    --j-compact:var(--desk-raised),0 2px 4px #0005;
+    --j-panel:0 4px 12px -2px #0006;
+    --j-lift:var(--desk-raised),0 3px 0 #0006,0 8px 14px -3px #0009;
+  }
+  body:not(.home-page) #main.page {
+    min-height:0!important;height:auto!important;align-self:start!important;
+    padding:clamp(16px,1.9vw,24px)!important;
+  }
+  #main :is(.breadcrumbs,.nvg-page-head,.page-head,.pb-index,.pb-group,.nvg-subgroup,.situation-form,.plan-inputs,.plan-result,.nvg-states-flat,.plan-result-head,.filter-bar) {
+    max-width:100%!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;
+  }
+  #main :is(.breadcrumbs,.nvg-page-head,.page-head) {margin:0 0 16px!important}
+  #main .breadcrumbs {font-size:14px!important;line-height:1.45!important}
+  #main :is(.pb-index,.nvg-states-flat,.work-hub,.plan-result) {padding:0!important;margin:0!important}
+  #main :is(.nvg-subgroup,.pb-group) {margin:var(--reader-stack) 0 0!important;min-width:0}
+  #main :is(.nvg-subgroup,.pb-group,.lg-stage)>:is(h2,h3) {
+    color:var(--ink)!important;font:600 1.125rem/1.35 var(--j-font)!important;
+    padding:0!important;margin:0 0 12px!important;letter-spacing:normal!important;
+  }
+  #main :is(.pb-index,.pb-reading,.work-path,.exam-group,.nvg-states-flat,.lg-guide)>:last-child,
+  body:not(.home-page) #main.page>:last-child {margin-bottom:0!important}
+
+  /* Long questions use two equal columns. A trailing entry occupies the full
+     measure. Three compact siblings fit on a single row on wide screens. */
+  #main :is(.pb-cases,.pb-pairs,.pb-related,.nvg-guide-related,.task-menu,.task-answers,.task-subnav,
+            .flow-options,.lg-regions,.lg-profiles,.section-actions,.ap-tile-grid,.quick-list,
+            .nvg-doc-list,.doc-tools,.plan-docs,.lg-list,.plan-options) {
+    --reader-cols:1;
+    display:grid!important;grid-template-columns:repeat(var(--reader-cols),minmax(0,1fr))!important;
+    align-items:stretch!important;gap:var(--j-gap)!important;min-width:0!important;
+    justify-content:stretch!important;box-sizing:border-box!important;
+  }
+  #main :is(.pb-cases,.pb-pairs,.task-subnav,.task-menu,.task-answers,.flow-options,.lg-profiles,
+            .section-actions,.pb-related,.nvg-guide-related,.ap-tile-grid,.quick-list,.lg-regions,
+            .nvg-doc-list,.doc-tools,.plan-docs,.lg-list,.plan-options)>:is(a,button,label,li,.nvg-doc-row) {
+    grid-column:auto!important;min-width:0!important;width:100%!important;align-self:stretch!important;
+    max-width:100%!important;margin:0!important;box-sizing:border-box!important;
+  }
+  #main :is(.pb-pairs,.pb-related,.nvg-guide-related,.task-menu,.task-answers,.task-subnav,.flow-options,.lg-regions,
+            .section-actions,.ap-tile-grid,.quick-list,.lg-profiles,.doc-tools,.nvg-doc-list,.plan-docs,.lg-list,.plan-options)
+            >:last-child:nth-child(odd):is(a,button,label,li,.nvg-doc-row) {grid-column:1/-1!important}
+  #main :is(.pb-pairs,.pb-related,.pb-cases,.nvg-guide-related,.task-menu,.task-subnav,.task-answers,.section-actions,.flow-options) {
+    border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important;
+  }
+  #main :is(.pb-pairs,.task-menu,.task-answers,.task-section-links,.section-actions,.lg-profiles,.doc-tools) {margin:0!important}
+  #main .pb-index .section-actions {margin-block:var(--j-gap)!important}
+  #main .pb-index .task-section-links {margin-bottom:var(--reader-stack)!important}
+  #main :is(.section-actions,.button-row,.task-menu,.task-subnav,.task-answers,.flow-options,.lg-profiles,.doc-tools,.region-actions,.nvg-state-return,.lg-regions)>:is(a,button):not([hidden]),
+  #main :is(a.pb-entry,a.work-browse,.land-menu .button,.nvg-documents .nvg-doc-row,.nvg-state-choice,.nvg-doc-tile,.ref-chapter-link,.directory-button),
+  #main .nvg-states-flat #stateGrid>a.nvg-list-row,#main .nvg-chat-card-grid>.nvg-chat-card {
+    border:1px solid var(--j-edge)!important;border-radius:var(--j-round)!important;
+    background:var(--j-fill,var(--tile))!important;color:var(--j-ink)!important;
+    box-shadow:var(--j-key)!important;text-decoration:none!important;
+    white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;
+    min-width:0!important;touch-action:manipulation;transition:none!important;
+  }
+  #main :is(.button-row,.section-actions)>:is(a,button):not([hidden]),#main a.work-browse {
+    display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;
+    text-align:center!important;padding:11px 16px!important;min-height:var(--reader-row)!important;
+    margin:0!important;height:auto!important;width:100%!important;
+    font:400 1rem/1.35 var(--j-font)!important;text-wrap:pretty;
+  }
+  #main :is(.button-row,.section-actions,.work-path)>:is(a,button,h2)>svg {
+    width:22px!important;height:22px!important;flex:0 0 22px!important;
+    margin:0!important;color:var(--j-icon)!important;stroke-width:1.4!important;
+  }
+  #main .pb-entry>span strong {text-wrap:pretty}
+  #main .pb-entry>span :is(strong,small) {word-break:normal!important;overflow-wrap:anywhere!important;max-width:100%!important}
+  #main .pb-index :is(.pb-pairs,.task-answers,.task-menu,.task-subnav,.flow-options)>a,
+  #main .pb-cases>a.pb-entry {padding:14px var(--reader-pad)!important}
+  #main .pb-pairs>.pb-entry {min-height:60px!important;text-align:start!important}
+  #main .pb-cases {
+    margin:var(--j-gap) 0 0!important;
+    grid-auto-rows:auto!important;
+  }
+  #main .pb-cases>a.pb-entry:has(small) {
+    grid-template-columns:minmax(0,1fr)!important;align-items:stretch!important;
+    padding:var(--reader-pad)!important;gap:0!important;min-height:0!important;
+  }
+  #main .pb-cases>a.pb-entry:has(small)>svg {display:none!important}
+  #main .pb-cases>a.pb-entry:has(small)>span {align-self:stretch!important;gap:9px!important}
+  #main .pb-cases>a.pb-entry:has(small) strong:has(.entry-symbol) {
+    display:grid!important;grid-template-columns:24px minmax(0,1fr)!important;gap:10px!important;
+    align-items:start!important;font-weight:600!important;line-height:1.35!important;
+  }
+  #main .pb-cases .pb-entry .entry-symbol {
+    height:23px!important;width:23px!important;color:var(--j-icon)!important;stroke-width:1.45!important;margin:0!important;
+  }
+  #main .pb-cases .pb-entry small {font-size:1rem!important;line-height:1.45!important;color:var(--ink)!important}
+  #main .pb-cases .pb-entry small.template-language {
+    border-top:1px solid var(--line)!important;font-size:.875rem!important;line-height:1.4!important;
+    padding-top:9px!important;color:var(--link)!important;margin:4px 0 0!important;
+  }
+  #main .pb-cases .pb-entry small:has(+.template-language) {margin-bottom:auto!important}
+  #main :is(.pb-cases,.nvg-doc-list)>.empty {grid-column:1/-1!important}
+  #main :is(.nvg-faq-folder,.nvg-guide-chapter,.nvg-guide-references,.lg-detail,.pb-long,.directory-fold,.book-section,.material-origin,.nvg-page-contents,.ref-row) {
+    box-shadow:var(--j-key)!important;min-width:0!important;box-sizing:border-box!important;
+  }
+  #main :is(.nvg-page-contents,.nvg-faq-folder,.nvg-guide-chapter,.nvg-guide-references,.lg-detail,.directory-fold,.pb-long)>summary {
+    min-height:var(--reader-row)!important;align-items:center!important;
+    padding:13px var(--reader-pad)!important;font-size:1rem!important;
+  }
+  #main details.nvg-faq-folder {padding:0!important}
+  #main .nvg-faq-folder>summary:has(.folder-title) {
+    display:grid!important;grid-template-columns:minmax(0,1fr) auto 16px!important;
+    gap:12px!important;align-items:center!important;list-style:none!important;
+  }
+  #main .nvg-faq-folder>summary::-webkit-details-marker {display:none}
+  #main .nvg-faq-folder>summary>.folder-title {color:inherit!important;font:inherit!important;text-align:left!important;min-width:0!important}
+  #main .nvg-faq-folder>summary>.folder-count {font:400 .9375rem/1 var(--j-font)!important;color:var(--muted)!important;font-variant-numeric:tabular-nums!important}
+  #main .nvg-faq-folder>summary:has(.folder-title)::after {
+    content:""!important;display:block!important;box-sizing:border-box!important;
+    position:static!important;justify-self:center!important;align-self:center!important;
+    width:9px!important;height:9px!important;margin:-4px 0 0!important;
+    border:0!important;border-bottom:1.6px solid currentColor!important;border-right:1.6px solid currentColor!important;
+    background:none!important;transform:rotate(45deg)!important;color:var(--j-icon)!important;
+  }
+  #main details.nvg-faq-folder[open]>summary:has(.folder-title)::after {transform:rotate(225deg)!important;margin-top:4px!important}
+  #main details.nvg-faq-folder[open] > :is(.nvg-subgroup,.pb-pairs) {
+    margin:var(--reader-pad)!important;width:auto!important;max-width:none!important;
+  }
+  #main .nvg-faq-folder[open]>.nvg-subgroup+.nvg-subgroup {margin-top:var(--reader-stack)!important}
+  #main :is(#pbFaqRows,#pbGuideRows) > :first-child {margin-top:0!important}
+  #main .pb-index :is(.nvg-faq-folder,.pb-group,.pb-related):last-child {margin-bottom:0!important}
+  #main .nvg-subgroup+.nvg-faq-folder {margin-top:var(--reader-stack)!important}
+  #main #pbGuideRows+.pb-related {margin:var(--reader-stack) 0 0!important}
+
+  /* Keep the native picker for keyboard and phone input. Its visible chevron
+     belongs to the field, with the same inset as every disclosure. */
+  #main .reader-picker {
+    position:relative!important;display:block!important;min-width:0!important;
+    width:100%!important;margin:0!important;padding:0!important;text-align:start!important;
+  }
+  #main .reader-picker select, #main .filter-bar input[type=search] {
+    box-sizing:border-box!important;display:block!important;position:static!important;
+    border:1px solid var(--j-edge)!important;border-radius:var(--j-round)!important;
+    min-height:var(--reader-row)!important;width:100%!important;height:100%!important;
+    margin:0!important;min-width:0!important;max-width:100%!important;
+    padding:12px var(--reader-pad)!important;color:var(--j-ink)!important;letter-spacing:normal!important;
+    font:400 1rem/1.35 var(--j-font)!important;text-align:left!important;text-align-last:left!important;
+  }
+  #main .reader-picker select {
+    -webkit-appearance:none!important;appearance:none!important;cursor:pointer!important;
+    padding-inline-end:48px!important;box-shadow:var(--j-key)!important;
+    background:var(--j-fill,var(--tile))!important;
+  }
+  #main .reader-picker .picker-mark {
+    display:block!important;position:absolute!important;right:var(--reader-pad)!important;inset-block-start:50%!important;
+    transform:translateY(-50%)!important;width:20px!important;height:20px!important;margin:0!important;
+    color:var(--j-icon)!important;stroke-width:1.65!important;pointer-events:none!important;
+  }
+  #main .pb-index:has(>.pb-filter) {
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;column-gap:var(--reader-pad)!important;
+    row-gap:18px!important;align-items:center!important;
+  }
+  #main .pb-index:has(>.pb-filter)>header {margin:0!important}
+  #main .pb-index:has(>.pb-filter)>:not(header,.pb-filter){grid-column:1/-1!important;min-width:0!important}
+  #main .pb-index:has(>.pb-filter)>#pbGuideRows+.pb-related {margin-top:0!important}
+  #main .filter-bar:has(#templateFilter) {
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:stretch!important;
+    padding:0!important;margin:16px 0!important;gap:var(--j-gap)!important;
+    background:transparent!important;box-shadow:none!important;border:none!important;
+  }
+  #main .filter-bar input[type=search] {background:var(--field)!important;color:var(--ink)!important;box-shadow:inset 0 1px 3px #142b3115!important}
+  #main .filter-bar input[type=search]:placeholder-shown {text-overflow:ellipsis!important}
+  #main #templateCount {margin:0 0 10px!important;color:var(--muted)!important;font-size:.9375rem!important}
+
+  /* Work and training share their title, three task rows and closing action. */
+  #main :is(.work-paths,.exam-groups) {
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:var(--reader-pad)!important;
+    padding:0!important;margin:0!important;align-items:stretch!important;
+  }
+  #main :is(.work-path,.exam-group) {
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto 1fr auto!important;gap:var(--j-gap)!important;min-width:0!important;
+    padding:var(--reader-pad)!important;margin:0!important;
+    border-radius:var(--j-frame)!important;border:1px solid var(--j-edge)!important;
+    background:var(--surface)!important;box-shadow:var(--j-panel)!important;
+  }
+  #main .exam-group {grid-template-rows:auto 1fr!important}
+  #main :is(.work-path,.exam-group)>h2 {
+    display:flex!important;align-items:center!important;gap:10px!important;
+    font:600 1.125rem/1.35 var(--j-font)!important;margin:0!important;padding:0 0 2px!important;
+  }
+  #main :is(.work-path,.exam-group) :is(.task-subnav,.task-answers) {
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:1fr!important;
+    margin:0!important;gap:var(--j-gap)!important;min-width:0!important;
+  }
+  #main :is(.work-path,.exam-group) .portal-choice {
+    width:100%!important;min-height:var(--reader-row)!important;margin:0!important;
+    align-content:center!important;align-items:center!important;padding:12px var(--reader-pad)!important;
+    grid-column:1!important;grid-template-rows:auto!important;
+  }
+  #main :is(.work-path,.exam-group) .portal-choice:not(:has(small))::after {grid-row:1!important}
+  #main a.work-browse {color:var(--j-tint-ink)!important;font-weight:600!important}
+  #main .pb-index .exam-protocols {margin:var(--reader-pad) 0!important}
+
+  /* The document title toggles completion. Reference links remain independent. */
+  #main .situation-form {
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:var(--reader-pad)!important;
+    margin:0 0 var(--reader-stack)!important;padding:0!important;
+  }
+  #main .situation-group:not([hidden]) {
+    width:100%!important;box-sizing:border-box!important;margin:0!important;
+    padding:12px var(--reader-pad) var(--reader-pad)!important;background:var(--surface)!important;
+    box-shadow:var(--j-panel)!important;
+  }
+  #main .situation-group>legend {padding:0 6px!important;font:600 1rem/1.4 var(--j-font)!important;color:var(--ink)!important}
+  #main .situation-fields {grid-template-columns:minmax(0,1fr)!important;align-items:stretch!important}
+  #main .situation-field:not([hidden]), #main .situation-fields [data-land-suggestion] .button {
+    box-shadow:var(--j-key)!important;height:auto!important;min-height:64px!important;align-self:stretch!important;
+    padding:11px 14px!important;
+  }
+  #main .situation-fields [data-land-suggestion]:not(:empty) {display:grid!important;align-self:stretch!important}
+  #main .situation-fields .situation-value {font:600 1rem/1.3 var(--j-font)!important;overflow-wrap:anywhere!important}
+  #main .situation-fields .situation-label {font:400 .875rem/1.34 var(--j-font)!important}
+  #main .situation-field select {box-shadow:none!important;font-size:1rem!important}
+  #main .situation-form>button.button {justify-self:stretch!important;width:100%!important;min-height:var(--reader-row)!important;margin:0!important}
+  #main .plan-result-head {
+    display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;
+    padding:0!important;gap:var(--j-gap)!important;margin:0 0 var(--reader-pad)!important;
+  }
+  #main .plan-result-head>h2 {margin:0!important}
+  #main :is(ul.plan-docs,.lg-stage>ul.lg-list) {
+    list-style:none!important;max-width:100%!important;width:100%!important;
+    padding:0!important;margin:12px 0 var(--reader-stack)!important;
+  }
+  #main :is(.plan-docs,.lg-stage>.lg-list)>li:has(input[type=checkbox]),
+  #main .situation-form .plan-options>label,#main .doc-card .doc-card-ready {
+    border:1px solid var(--j-edge)!important;border-radius:var(--j-round)!important;
+    background:var(--j-fill,var(--tile))!important;box-shadow:var(--j-key)!important;
+    color:var(--j-ink)!important;padding:12px var(--reader-pad)!important;
+    box-sizing:border-box!important;text-indent:0!important;overflow-wrap:anywhere!important;min-width:0!important;
+  }
+  #main :is(.plan-docs,.lg-stage>.lg-list)>li:has(input[type=checkbox]) {
+    display:flex!important;flex-direction:column!important;gap:4px!important;align-items:stretch!important;
+    max-width:100%!important;line-height:1.4!important;
+  }
+  #main :is(.plan-docs,.lg-stage>.lg-list)>li:has(input)::before,
+  #main :is(.plan-docs,.lg-stage>.lg-list)>li:has(input)::marker {content:none!important}
+  #main :is(.plan-docs,.lg-list) li>label,#main .situation-form .plan-options>label,#main .doc-card .doc-card-ready {
+    display:grid!important;grid-template-columns:22px minmax(0,1fr)!important;align-items:center!important;
+    gap:12px!important;font:400 1rem/1.38 var(--j-font)!important;
+    text-align:start!important;cursor:pointer!important;min-height:var(--reader-row)!important;
+    min-width:0!important;margin:0!important;white-space:normal!important;color:inherit!important;
+  }
+  #main :is(.plan-docs,.lg-list) li>label {
+    min-height:44px!important;margin:-7px 0 -4px!important;padding:6px 0!important;font-weight:600!important;
+    background:none!important;border:0!important;box-shadow:none!important;
+  }
+  #main :is(.lg-list,.plan-docs) li>label>:is(span,strong) {font:inherit!important;color:inherit!important;line-height:inherit!important}
+  #main :is(.plan-docs,.lg-list) li:has(>label)>:is(small,p,.lg-source) {
+    margin:0 0 0 34px!important;padding:0!important;max-width:none!important;
+    font:400 .9375rem/1.46 var(--j-font)!important;overflow-wrap:anywhere!important;
+  }
+  #main :is(.plan-docs,.lg-list) li:has(>label)>:is(small,p) {display:block!important;color:var(--muted)!important}
+  #main :is(.plan-docs small a,.lg-list .lg-source) {
+    display:inline-flex!important;align-items:center!important;justify-content:start!important;
+    align-self:flex-start!important;min-height:30px!important;text-align:start!important;
+    color:var(--link)!important;text-decoration:underline!important;text-underline-offset:3px;
+    text-decoration-thickness:1px!important;background:transparent!important;box-shadow:none!important;
+    border:none!important;white-space:normal!important;
+  }
+  #main :is(.plan-docs,.plan-options,.lg-list,.nvg-doc-check,.doc-card-ready) input[type=checkbox] {
+    width:21px!important;height:21px!important;min-width:21px!important;min-height:21px!important;
+    margin:0!important;padding:0!important;box-shadow:none!important;cursor:pointer!important;
+    appearance:auto!important;-webkit-appearance:checkbox!important;accent-color:var(--accent)!important;
+  }
+  #main .nvg-documents .nvg-doc-row a.nvg-doc-select {
+    border:0!important;background:transparent!important;box-shadow:none!important;color:inherit!important;
+    margin:0!important;padding:10px 12px 10px 0!important;text-decoration:none!important;
+  }
+  #main .nvg-documents .nvg-doc-select span {color:inherit!important;text-decoration:none!important}
+  #main .nvg-split.nvg-documents,
+  #main .nvg-documents :is(.nvg-index,.nvg-index-body,.nvg-list-pane,.nvg-doc-list) {
+    max-width:none!important;margin:0!important;width:100%!important;
+    padding:0!important;min-height:0!important;overflow:visible!important;
+  }
+  #main .nvg-documents #documentCount {margin:16px 0 10px!important;padding:0!important;font-size:.9375rem!important;color:var(--muted)!important}
+  #main .nvg-documents .nvg-doc-list {
+    grid-template-columns:repeat(var(--reader-cols),minmax(0,1fr))!important;grid-auto-rows:auto!important;
+  }
+  #main .nvg-documents .nvg-doc-list>.nvg-doc-row {min-height:86px!important}
+  #main .nvg-documents .nvg-doc-select small {font-size:.9375rem!important}
+  #main .nvg-documents .nvg-doc-check {cursor:pointer!important}
+  #main .doc-tools .button {min-height:var(--reader-row)!important}
+  #main .land-menu:has(.land-shortcuts:empty)>.land-picker {flex:1 1 100%!important}
+  #main .pb-related:has(>:is(h2,h3,p):first-child)>:last-child:nth-child(odd):is(a,button) {grid-column:auto!important}
+  #main .pb-related:has(>:is(h2,h3,p):first-child)>:last-child:nth-child(even):is(a,button) {grid-column:1/-1!important}
+  #main :is(.plan-docs li,.lg-list li,.plan-options label,.nvg-documents .nvg-doc-row,.doc-card .doc-card-ready):has(input:checked) {
+    border-color:var(--accent)!important;
+    background:color-mix(in srgb,var(--j-tint) 62%,var(--tile))!important;
+    box-shadow:var(--j-press)!important;
+  }
+  #main :is(.plan-docs li,.lg-list li,.plan-options label,.doc-card .doc-card-ready):has(label[data-nvg-over],input:focus-visible,input[data-nvg-over]),
+  #main .nvg-documents .nvg-doc-row:has(:focus-visible,[data-nvg-over]) {border-color:var(--accent)!important}
+  #main .nvg-documents .nvg-doc-row:has(.nvg-doc-select[data-nvg-over],.nvg-doc-select:focus-visible) {
+    background:var(--nvg-hover-fill)!important;color:var(--nvg-feedback-ink,var(--ink))!important;box-shadow:var(--j-lift)!important;
+  }
+  #main .doc-card .doc-card-meta {
+    display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;
+    max-width:none!important;width:100%!important;
+    gap:var(--j-gap)!important;margin:16px 0!important;
+  }
+  #main .doc-card .doc-card-meta .doc-card-german {flex:1 1 19rem!important;min-width:0!important;overflow-wrap:anywhere!important;margin:0!important}
+  #main .doc-card .doc-card-meta .doc-card-status {margin:0!important}
+  #main .doc-card .doc-card-ready {display:inline-grid!important;grid-template-columns:22px auto!important;margin:0!important}
+
+  /* State picker and list use the same four axes, including long place names. */
+  #main .nvg-page-head:has(.nvg-count) {
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    flex-wrap:wrap!important;gap:6px var(--j-gap)!important;
+  }
+  #main .nvg-page-head .nvg-count {margin:0!important}
+  #main .nvg-states-flat #stateGrid {grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:1fr!important;margin:0!important}
+  #main .nvg-states-flat #stateGrid>a.nvg-list-row {min-height:76px!important;gap:8px!important;padding:12px 14px!important}
+  #main .nvg-states-flat #stateGrid .nvg-row-title {font-weight:600!important}
+  #main .nvg-states-flat #stateGrid>a:is([aria-current=true],[aria-current=page],.is-selected,.is-pinned,.land-current) {
+    background:var(--j-tint)!important;border-color:var(--accent)!important;box-shadow:var(--j-press)!important;
+  }
+  #main .nvg-states-flat .nvg-row-list:last-child {margin-bottom:0!important}
+  #main .land-menu {margin-bottom:var(--j-gap)!important}
+  #main .nvg-states-flat+.state-links {margin:20px 0 0!important;grid-auto-rows:1fr!important}
+  #main .land-menu .button {min-height:var(--reader-row)!important}
+  #main .land-menu .land-picker {min-width:0!important;padding-inline:14px!important}
+  #main .land-menu .land-picker span {overflow-wrap:anywhere!important;white-space:normal!important}
+  #main .land-menu .land-shortcuts:has(>:only-child) {grid-template-columns:minmax(0,1fr)!important}
+  #main .land-menu .land-shortcuts:has(>:nth-child(2):last-child) {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+
+  /* A shared alphabet for hover, keyboard focus, touch and pressed states. */
+  #main.page :is(a.pb-entry,.task-menu>a,.task-answers>a,.task-subnav>a,.button-row>.button,.work-browse,
+          .flow-options>.flow-option,.reader-picker select,.land-menu .button,.lg-profiles>a,.doc-tools>a,
+          .nvg-states-flat #stateGrid>a,.nvg-chat-card-grid>.nvg-chat-card,.ref-chapter-link,.directory-button,
+          .region-actions>.button,.nvg-state-return>.button):is([data-nvg-over],:focus-visible),
+  #main.page :is(.situation-field,.land-picker):has(select:is([data-nvg-over],:focus-visible)) {
+    background:var(--nvg-hover-fill)!important;border-color:var(--nvg-hover-edge)!important;
+    color:var(--nvg-feedback-ink,var(--ink))!important;box-shadow:var(--j-lift)!important;
+  }
+  #main.page :is(.pb-entry,.button,.portal-choice,.flow-option,.reader-picker select,
+          .nvg-states-flat #stateGrid>a,.nvg-chat-card,.directory-button):active {
+    background:var(--nvg-pressed-fill)!important;box-shadow:var(--j-press)!important;
+  }
+  #main.page :is(a.pb-entry,.reader-picker select,.button,.portal-choice,.flow-option,.nvg-list-row):focus-visible {
+    outline:2px solid var(--accent)!important;outline-offset:3px!important;
+  }
+  #main :is(.nvg-faq-folder,.nvg-guide-chapter,.nvg-page-contents,.lg-detail)>summary:focus-visible {outline-offset:-4px!important}
+  #main .reader-picker option {background:var(--surface);color:var(--ink)}
+
+  @container nvg-content (min-width:640px) {
+    #main :is(.pb-cases,.pb-pairs,.pb-related,.nvg-guide-related,.task-menu,.task-answers,.task-subnav,
+              .flow-options,.lg-regions,.lg-profiles,.section-actions,.ap-tile-grid,.quick-list,
+              .nvg-doc-list,.doc-tools,.plan-docs,.lg-list,.plan-options) {--reader-cols:2}
+    #main :is(.pb-cases,.pb-pairs,.task-section-links,.task-menu,.task-answers,.section-actions,.nvg-guide-related,.flow-options,.pb-related,.doc-tools,.nvg-doc-list,.lg-regions,.lg-profiles,.plan-options)
+        >:last-child:nth-child(odd):is(a,button,label,.nvg-doc-row) {grid-column:1/-1!important}
+    #main :is(.pb-pairs,.task-menu,.task-answers,.task-subnav,.section-actions,.nvg-guide-related,.lg-profiles,.button-row,.flow-options) {
+       grid-auto-rows:1fr!important;
+    }
+    #main .pb-index:has(>.pb-filter),#main .filter-bar:has(#templateFilter) {
+       grid-template-columns:minmax(0,1fr) clamp(270px,32cqi,380px)!important;
+    }
+    #main .situation-fields {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    #main .situation-fields:not(:has(>[data-land-suggestion]:not(:empty)))>.situation-field:not([hidden]):only-child,
+    #main .situation-fields:has(>.situation-field[hidden]):not(:has(>[data-land-suggestion]:not(:empty)))>.situation-field:not([hidden]) {grid-column:1/-1!important}
+    #main .situation-fields:not(:has(>[hidden]))>[data-land-suggestion] {grid-column:1/-1!important}
+    #main .pb-cases:has(.entry-symbol) {grid-auto-rows:auto!important}
+    @supports (grid-template-rows:subgrid) {
+      #main .pb-cases>a.pb-entry:has(.entry-symbol) {
+        display:grid!important;grid-row:span 2!important;grid-template-rows:subgrid!important;row-gap:10px!important;
+      }
+      #main #templateGrid.pb-cases>a.pb-entry:has(.entry-symbol) {grid-row:span 3!important}
+      #main .pb-cases>a.pb-entry:has(.entry-symbol)>span {display:contents!important}
+      #main #templateGrid.pb-cases>a.pb-entry small.template-language {align-self:end!important}
+    }
+  }
+  @container nvg-content (min-width:760px) {
+    #main :is(.work-paths,.exam-groups) {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    @supports (grid-template-rows:subgrid) {
+      #main :is(.work-path,.exam-group) {grid-template-rows:subgrid!important;grid-row:span 3!important}
+      #main .exam-group {grid-row:span 2!important}
+    }
+  }
+  @container nvg-content (min-width:960px) {
+    #main .nvg-documents .nvg-doc-list {grid-auto-rows:1fr!important}
+    #main :is(.pb-cases,.lg-regions,.lg-profiles,.doc-tools,.task-section-links,.task-menu,.flow-options,.ap-tile-grid,.pb-pairs):has(>:nth-child(3):last-child),
+    #main :is(.pb-cases,.lg-regions,.nvg-doc-list,.doc-tools):has(>:last-child:nth-child(3n)) {--reader-cols:3}
+    #main :is(.pb-cases,.lg-regions,.lg-profiles,.doc-tools,.task-section-links,.task-menu,.flow-options,.ap-tile-grid,.pb-pairs):has(>:nth-child(3):last-child)>:last-child:nth-child(odd):is(a,button),
+    #main :is(.pb-cases,.lg-regions,.nvg-doc-list,.doc-tools):has(>:last-child:nth-child(3n))>:last-child:nth-child(odd):is(a,button,.nvg-doc-row) {grid-column:auto!important}
+    #main .situation-fields:not(:has(>[hidden])):has(>[data-land-suggestion]:not(:empty)) {grid-template-columns:repeat(3,minmax(0,1fr))!important}
+    #main .situation-fields:not(:has(>[hidden]))>[data-land-suggestion] {grid-column:auto!important}
+    #main .land-menu:has(.land-shortcuts>:nth-child(3)) {display:grid!important;grid-template-columns:calc((100% - var(--j-gap)*3)/4) minmax(0,1fr)!important}
+  }
+  @container nvg-content (max-width:999px) {
+    #main .nvg-states-flat #stateGrid {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  }
+  @container nvg-content (max-width:759px) {
+    #main :is(.land-menu,.nvg-page-head,.exam-groups,.work-paths,.pb-index,.pb-reading,.plan-result,.nvg-states-flat,.filter-bar,.pb-cases) {
+      --reader-pad:13px;--reader-stack:18px;--reader-row:50px;
+    }
+    #main .land-menu>.land-picker {width:100%!important;flex:1 0 100%!important}
+    #main .land-menu .land-shortcuts:not(:empty) {grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+    #main .land-menu .land-shortcuts .button {flex-direction:column!important;padding:9px 3px!important;gap:5px!important;font-size:15px!important}
+    #main .land-menu .land-shortcuts .button span {overflow-wrap:anywhere!important;min-width:0!important;max-width:100%!important}
+    #main :is(.task-answers,.task-subnav,.task-menu,.pb-cases,.pb-pairs,.doc-tools,.flow-options) :is(.pb-entry,.portal-choice,.flow-option) {
+      padding:13px!important;font-size:1rem!important;line-height:1.38!important;
+    }
+    #main :is(.task-answers,.task-subnav,.work-paths,.exam-groups) {grid-auto-rows:auto!important}
+    #main .work-path .task-subnav,#main .exam-group .task-answers {grid-auto-rows:auto!important}
+    #main .nvg-faq-folder[open]>.nvg-subgroup,#main details.nvg-faq-folder[open] > .pb-pairs {margin:12px!important}
+    #main .work-path h2,#main .exam-group h2,#main :is(.nvg-subgroup,.pb-group,.lg-stage)>:is(h2,h3) {font-size:1.0625rem!important}
+    #main .pb-cases .pb-entry small:not(.template-language) {font-size:.9375rem!important}
+  }
+  @container nvg-content (max-width:639px) {
+    #main .doc-card .doc-card-meta :is(.doc-card-status,.doc-card-ready) {width:100%!important}
+    #main :is(.button-row,.region-actions,.plan-options,.nvg-state-return,.nvg-states-flat+.state-links,.reader-actions:has(>:only-child)) {
+       grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important;
+    }
+    #main .button-row:not(.reader-actions)>:is(a,button):not([hidden]) {
+      justify-content:flex-start!important;text-align:left!important;padding:12px 13px!important;gap:12px!important;
+    }
+    #main .pb-pairs>.pb-entry {min-height:var(--reader-row)!important}
+    #main :is(.work-path,.exam-group) {padding:12px!important}
+    #main .plan-result-head {display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+    #main .plan-result-head .button {width:100%!important}
+    #main .situation-group:not([hidden]) {padding:10px 12px 12px!important}
+    #main .nvg-states-flat #stateGrid>a.nvg-list-row {padding:12px!important;gap:10px!important;min-height:68px!important}
+    #main .nvg-states-flat+.state-links {margin-top:var(--reader-pad)!important}
+    #main .nvg-documents .nvg-doc-list>.nvg-doc-row {grid-template-columns:46px minmax(0,1fr)!important;min-height:72px!important}
+    #main .pb-index .section-actions:has(>:nth-child(2)) {grid-auto-rows:1fr!important}
+    #main .nvg-states-flat+.state-links {grid-auto-rows:auto!important}
+  }
+  @container nvg-content (max-width:525px) {
+    #main .nvg-states-flat #stateGrid {grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important}
+    #main .land-menu .land-shortcuts:not(:empty) {grid-template-columns:1.12fr 1.12fr .76fr!important}
+    #main .nvg-page-head .nvg-count {font-size:.875rem!important}
+  }
+  @container nvg-content (max-width:302px) {
+    #main .land-menu .land-shortcuts:not(:empty) {grid-template-columns:minmax(0,1fr)!important}
+    #main .land-menu .land-shortcuts .button {flex-direction:row!important;justify-content:start!important;gap:10px!important;padding:10px 12px!important;font-size:1rem!important}
+    #main .work-path h2 {align-items:start!important}
+  }
+  @media (max-width:780px) {
+    body:not(.home-page) #main.page {padding:16px 14px!important}
+  }
+  @media (max-width:360px) {
+    body:not(.home-page) #main.page {padding:14px 10px!important}
+  }
+  @media (forced-colors:active) {
+    #main .reader-picker select {appearance:auto!important}
+    #main .reader-picker .picker-mark {display:none!important}
   }
  }
 }
@@ -7440,7 +7901,7 @@ function docPlanBody(p,interactive=false){
         const label=rule.title||(rule.doc==='D11'&&rule.variant==='de'?'Немецкая справка о несудимости':rule.doc==='D11'&&rule.variant==='foreign'?'Иностранная справка о несудимости':doc.name||doc.title);
         const mark=['local',rule.land,rule.doc,rule.variant,rule.mark_scope].filter(Boolean).join(':');
         const checked=state.checked.includes(mark);
-        const name=interactive?'<label><input type="checkbox" data-regional-mark="'+esc(mark)+'"'+(checked?' checked':'')+'> '+esc(label)+'</label>':(checked?'☑ ':'☐ ')+esc(label);
+        const name=interactive?'<label><input type="checkbox" data-regional-mark="'+esc(mark)+'"'+(checked?' checked':'')+'><span>'+esc(label)+'</span></label>':(checked?'☑ ':'☐ ')+esc(label);
         for(const id of arr(rule.extra_source_ids)){
           if((id==='federal-be'&&p.purpose!=='be')||(id==='federal-app'&&p.purpose==='be'))continue;
           const src=register.document_rule_sources[id];
@@ -8303,7 +8764,7 @@ function letterLanguage(item) { return item?.language==='ru'?'ru':'de'; }
 function subjectPrefix(item) { return letterLanguage(item)==='ru'?'Тема':'Betreff'; }
 function templateCard(t){
   const language=letterLanguage(t)==='ru'?'на русском':'на немецком';
-  return readingLink('#template/'+t.id,t.title,t.when_to_use,t.category+' · '+language);
+  return readingLink('#template/'+t.id,t.title,t.when_to_use,t.category+' · '+language,'mail');
 }
 function templateTools(t){
   const kind=t.kind==='worksheet'?'лист':'письмо';
@@ -8312,7 +8773,7 @@ function templateTools(t){
     <button type="button" class="button secondary small" data-download-template="${esc(t.id)}" aria-label="Скачать ${kind}">${icon('download')}<span>Скачать</span></button>
   </div></div>`;
 }
-function templatesPage(){const categories=[...new Set(TEMPLATES.map(t=>t.category))];return bread([['Письма и шаблоны']])+heading('Шаблоны писем','Замените поля в квадратных скобках и проверьте письмо перед отправкой.')+`<div class="filter-bar"><input type="search" id="templateFilter" aria-label="Найти письмо" placeholder="Например: документы, Hospitation, Stufe"><select id="templateCategory" aria-label="Категория письма"><option value="">Все ситуации</option>${categories.map(c=>`<option>${esc(c)}</option>`).join('')}</select></div><p class="results-info" id="templateCount">${TEMPLATES.length} писем</p><div class="pb-cases" id="templateGrid">${TEMPLATES.map(templateCard).join('')}</div>`}
+function templatesPage(){const categories=[...new Set(TEMPLATES.map(t=>t.category))];return bread([['Письма и шаблоны']])+heading('Шаблоны писем','Замените поля в квадратных скобках и проверьте письмо перед отправкой.')+`<div class="filter-bar"><input type="search" id="templateFilter" aria-label="Найти письмо" placeholder="Например: документы, Hospitation, Stufe"><label class="reader-picker"><select id="templateCategory" aria-label="Категория письма"><option value="">Все ситуации</option>${categories.map(c=>`<option>${esc(c)}</option>`).join('')}</select>${icon('down','picker-mark')}</label></div><p class="results-info" id="templateCount">${TEMPLATES.length} писем</p><div class="pb-cases" id="templateGrid">${TEMPLATES.map(templateCard).join('')}</div>`}
 function templatePage(id){const t=TM.get(id);if(!t)return templatesPage();return bread([['Письма и шаблоны','#templates'],[t.title]])+materialHeader('template/'+id,t.title)+templateTools(t)+`<p class="reader-subtitle">${esc(t.when_to_use)}</p><div class="template-detail"><div class="two-col"><section class="panel"><label class="field">${letterLanguage(t)==='ru'?'Тема письма':'Тема письма · Betreff'}<textarea lang="${letterLanguage(t)}" id="letterSubject" class="template-subject" rows="1" aria-label="Тема письма">${esc(t.subject)}</textarea></label><label class="field" for="letterBody">Текст письма</label><textarea id="letterBody" class="template-editor" spellcheck="false" lang="${letterLanguage(t)}">${esc(t.body)}</textarea><div class="template-controls"><button class="button ghost" data-reset-template="${esc(id)}">Восстановить образец</button></div></section><aside class="panel template-fieldset"><h2>Перед отправкой</h2><p>Заполните поля в самом письме. Если одно и то же обозначение встречается несколько раз, проверьте смысл каждого места.</p>${list(arr(t.fields).map(x=>typeof x==='string'?x:x.label||x.key))}${arr(t.before_sending).length?list(t.before_sending):''}<div class="callout"><p>${letterLanguage(t)==='ru'?'Укажите вуз, факультет и годы обучения. Оставьте в письме только те документы и сведения, которые просите выдать.':'Укажите адресата, Aktenzeichen при наличии, актуальные даты и своё имя. Удалите пункты, которые к вам не относятся.'}</p></div><h3>По теме письма</h3>${arr(t.related_article_ids).map(id=>A.get(id)).filter(Boolean).map(a=>`<p><a href="#article/${a.id}">${esc(a.title)} →</a></p>`).join('')}${sourcesHTML(t.source_refs)}</aside></div></div>`}
 function glossaryCard(g){return `<article class="glossary-card" id="term-${esc(g.id)}"><h2>${esc(g.term)}</h2><h3>${esc(g.translation)}</h3><p>${esc(g.explanation)}</p>${arr(g.related_article_ids).length?`<p style="margin-top:14px"><a class="small" href="#article/${esc(g.related_article_ids[0])}">Подробнее →</a></p>`:''}</article>`}
 function directoryResults(items,query,title,subtitle,details) {
@@ -9832,7 +10293,7 @@ function nvgStateDetail(id) {
 function nvgStateScreen(id) {
   const active = D.states.find(s => s.jurisdiction === id)?.jurisdiction || '';
   const listing = `${nvgField('stateFilter','Найти землю',nvgStateQuery)}<nav id="stateGrid" class="nvg-row-list" aria-label="Федеральные земли">${nvgStateItems(active)}</nav>`;
-  if (!active) return `${bread([['Требования по землям']])}<header class="nvg-page-head"><h1>Требования по землям</h1><span class="nvg-count">16 земель</span></header>${landMenu()}<div class="button-row no-print">${button("#faq/faq-2026-transition","Что изменилось в подаче с 1 ноября","document","secondary")}${button("#faq/faq-land","Как определить свою землю?","map","secondary")}${allLandsPDF()}${button("#community-cases","Практические ситуации","document","secondary")}</div><div class="nvg-states-flat">${listing}</div>`;
+  if (!active) return `${bread([['Требования по землям']])}<header class="nvg-page-head"><h1>Требования по землям</h1><span class="nvg-count">16 земель</span></header>${landMenu()}<div class="nvg-states-flat">${listing}</div><nav class="button-row state-links no-print" aria-label="Полезные материалы по землям">${button("#faq/faq-2026-transition","Что изменилось в подаче с 1 ноября","document","secondary")}${button("#faq/faq-land","Как определить свою землю?","map","secondary")}${allLandsPDF()}${button("#community-cases","Практические ситуации","document","secondary")}</nav>`;
   return `${bread([['Требования по землям','#states'],[D.states.find(s=>s.jurisdiction===active)?.state||'']])}${materialHeader('state/'+active,D.states.find(s=>s.jurisdiction===active).state)}${nvgStateDetail(active)}<div class="nvg-state-return"><a class="button secondary" href="#states">Все федеральные земли</a></div>`;
 }
 statesPage = () => nvgStateScreen('');
@@ -10360,9 +10821,10 @@ const guideEntries = register.index;
 let guideFilter = 'all';
 const topicOptions = selected => `<option value="all">Все темы</option>${guideTopics.map(([id,title])=>
   `<option value="${esc(id)}" ${id===selected?'selected':''}>${esc(title)}</option>`).join('')}`;
-function readingLink(href, title, subtitle='', note='') {
+function readingLink(href, title, subtitle='', note='', symbol='') {
   const outside=/^https?:\/\//i.test(href);
-  return `<a class="pb-entry" href="${esc(href)}"${outside?' target="_blank" rel="noopener noreferrer"':''}><span><strong>${esc(title)}</strong>${subtitle?'<small>'+esc(subtitle)+'</small>':''}${note?'<small class="template-language">'+esc(note)+'</small>':''}</span>${icon('right')}</a>`;
+  const mark = symbol ? icon(symbol,'entry-symbol') : '';
+  return `<a class="pb-entry" href="${esc(href)}"${outside?' target="_blank" rel="noopener noreferrer"':''}><span><strong>${mark}${esc(title)}</strong>${subtitle?'<small>'+esc(subtitle)+'</small>':''}${note?'<small class="template-language">'+esc(note)+'</small>':''}</span>${icon('right')}</a>`;
 }
 function relatedMaterial(refs) {
   const seen=new Set();
@@ -10522,12 +10984,12 @@ function faqRows(scope) {
   if(scope!=='all')return faqSections(scope);
   return guideTopics.map(([key,title])=>{
     const total=arr(register.topic_sections[key]).reduce((sum,sub)=>sum+sub.ids.length,0);
-    return total?'<details class="nvg-faq-folder"><summary>'+esc(title)+'<span>'+total+'</span></summary>'+faqSections(key)+'</details>':'';
+    return total?'<details class="nvg-faq-folder"><summary><span class="folder-title">'+esc(title)+'</span><span class="folder-count">'+total+'</span></summary>'+faqSections(key)+'</details>':'';
   }).join('');
 }
 faqPage = function() {
   const current = nvgFaqCategory || 'all';
-  return bread([['Частые вопросы']])+`<div class="pb-index"><header><h1>Частые вопросы</h1></header><label class="pb-filter"><span class="sr-only">Тема вопросов</span><select id="pbFaqFilter">${topicOptions(current)}</select></label><div id="pbFaqRows">${faqRows(current)}</div></div>`;
+  return bread([['Частые вопросы']])+`<div class="pb-index"><header><h1>Частые вопросы</h1></header><label class="pb-filter reader-picker"><span class="sr-only">Тема вопросов</span><select id="pbFaqFilter">${topicOptions(current)}</select>${icon('down','picker-mark')}</label><div id="pbFaqRows">${faqRows(current)}</div></div>`;
 };
 function playbookRows(scope) {
   const rows = guideEntries.filter(item=>item.kind==='Алгоритм'&&(scope==='all'||item.group===scope));
@@ -10565,7 +11027,7 @@ function handbookContent(book, options={}) {
 }
 function handbookPage(id, chapter) {
   if (!id) {
-    const books=register.handbooks.map(book=>readingLink('#handbook/'+book.id,book.title,book.description)).join('');
+    const books=register.handbooks.map(book=>readingLink('#handbook/'+book.id,book.title,book.description,'','book')).join('');
     return bread([['Памятки сообщества']])+'<article class="pb-index"><header><h1>Памятки сообщества</h1></header><nav class="pb-cases" aria-label="Памятки сообщества">'+books+'</nav></article>';
   }
   const book = register.handbooks.find(item=>item.id===id);
@@ -10593,12 +11055,12 @@ document.addEventListener('toggle',event=>{
 },true);
 algorithmsPage = function() {
   const books=readingLink('#handbook','Памятки сообщества');
-  return bread([['Пошаговые алгоритмы']])+`<article class="pb-index"><header><h1>Пошаговые алгоритмы</h1></header><label class="pb-filter"><span class="sr-only">Тема алгоритма</span><select id="pbGuideFilter">${topicOptions(guideFilter)}</select></label><div id="pbGuideRows">${playbookRows(guideFilter)}</div><nav class="pb-related" aria-label="Памятки">${books}</nav></article>`;
+  return bread([['Пошаговые алгоритмы']])+`<article class="pb-index"><header><h1>Пошаговые алгоритмы</h1></header><label class="pb-filter reader-picker"><span class="sr-only">Тема алгоритма</span><select id="pbGuideFilter">${topicOptions(guideFilter)}</select>${icon('down','picker-mark')}</label><div id="pbGuideRows">${playbookRows(guideFilter)}</div><nav class="pb-related" aria-label="Памятки">${books}</nav></article>`;
 };
 sectionPage = function(id) {
   if(id==='work-career'){
     const groups=[['Работа в клинике','work',taskViews.work],['Weiterbildung и Facharzt','career',taskViews.career]];
-    const group=([title,key,links])=>`<section class="work-path"><h2>${esc(title)}</h2><nav class="task-subnav" aria-label="${esc(title)}">${links}</nav><a class="portal-choice work-browse" href="#section/${key}">Все материалы раздела</a></section>`;
+    const group=([title,key,links])=>`<section class="work-path"><h2>${icon(key==='work'?'case':'career')}${esc(title)}</h2><nav class="task-subnav" aria-label="${esc(title)}">${links}</nav><a class="button secondary work-browse" href="#section/${key}" aria-label="Все материалы раздела «${esc(title)}»">${icon('book')}Все материалы раздела</a></section>`;
     return bread([['Работа и стаж']])+'<article class="pb-index work-hub"><header><h1>Работа и стаж</h1></header><div class="work-paths">'+groups.map(group).join('')+'</div></article>';
   }
   const cat=CAT.get(id);
@@ -10608,13 +11070,14 @@ sectionPage = function(id) {
   const seen=new Set([...arr(taskViews.sectionRoutes[id]),...arr(actionMap[id]).map(([href])=>href)]);
   const shortcuts=taskViews.sections[id];
   const taskNav=id==='exams'?taskViews.exams:shortcuts?'<nav class="task-subnav task-section-links" aria-label="Выбрать задачу">'+shortcuts+'</nav>':'';
-  const actions=arr(actionMap[id]).map(([href,title])=>button(href,title,'right','secondary small')).join('');
+  const taskIcons = {algorithm:'route', route:'compass', states:'map', 'document-plan':'list', documents:'folder', handbook:'family'};
+  const actions=arr(actionMap[id]).map(([href,title])=>button(href,title,taskIcons[href.slice(1).split('/')[0]],'secondary')).join('');
   const guides=arr(cat.articles).map(a=>A.get(a)).filter(Boolean);
   const cards=categoryCards(id);
-  const panel=(title,items)=>items.length?'<details class="nvg-faq-folder"><summary>'+esc(title)+'<span>'+items.length+'</span></summary><div class="pb-pairs">'+items.join('')+'</div></details>':'';
+  const panel=(title,items)=>items.length?'<details class="nvg-faq-folder"><summary><span class="folder-title">'+esc(title)+'</span><span class="folder-count">'+items.length+'</span></summary><div class="pb-pairs">'+items.join('')+'</div></details>':'';
   const next=guideEntries.filter(i=>i.group===id&&i.kind==='Алгоритм');
   return bread([['Оглавление','#topics'],[cat.title]])+'<article class="pb-index"><header><h1>'+esc(cat.title)+'</h1></header>'+
-    taskNav+(actions?'<div class="button-row">'+actions+'</div>':'')+faqSections(id,seen)+
+    taskNav+(actions?'<div class="button-row section-actions">'+actions+'</div>':'')+faqSections(id,seen)+
     panel('Алгоритмы',next.filter(x=>firstDestination(seen,x.href)).map(x=>readingLink(x.href,x.title)))+
     panel('Руководства',guides.map(a=>readingLink('#article/'+a.id,a.title)))+
     panel('Подробные разборы',cards.map(c=>readingLink('#card/'+c.id,c.title)))+'</article>';
@@ -11657,8 +12120,10 @@ for(let i=pendingSearchRows.length-1;i>=0;i--)if(pendingSearchRows[i].type==='ex
     const route = 'documents/' + row.id;
     return back + '<article class="pb-reading doc-card" aria-labelledby="docCardTitle">' +
       materialHeader(route, title, {document:true}) + materialTools(route, title, 'справку') +
-      (row.german_name ? '<p lang="de" class="doc-card-german">' + esc(row.german_name) + '</p>' : '') +
-      '<div class="doc-card-status no-print">' + readiness(row, true) + '</div>' +
+      '<div class="doc-card-meta">' +
+        (row.german_name ? '<p lang="de" class="doc-card-german">' + esc(row.german_name) + '</p>' : '') +
+        '<div class="doc-card-status no-print">' + readiness(row, true) + '</div>' +
+      '</div>' +
       sections + clearSources(row.source_refs) + related +
       '<div class="button-row no-print">' +
       '<button type="button" class="button secondary small" data-pb-print>' + icon('print') + 'Печать</button></div>' +
