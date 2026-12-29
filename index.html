@@ -6615,6 +6615,7 @@ html[data-mart] body.nvg-mart[data-page] #main .legal-detail-line+.legal-detail-
     space. All tools keep their own geometry, independently of the reader. */
  @media screen {
   .mart-services {display:none!important}
+  #martHomePlan {display:none!important}
  }
  @media screen and (min-width:781px) {
   .mart-bar {
@@ -6689,15 +6690,13 @@ html[data-mart] body.nvg-mart[data-page] #main .legal-detail-line+.legal-detail-
     width:100%!important;gap:10px!important;
     padding:9px max(12px,env(safe-area-inset-right)) 11px max(12px,env(safe-area-inset-left))!important;
   }
-  /* A single tool row leaves room for both the title and the first action.
-     Search occupies a separate line only while it is active. */
+  /* Inside a section the wordmark is a link back to the start screen. */
   .topbar .mart-bar {
     grid-template-columns:auto minmax(0,1.08fr) minmax(0,1fr)!important;
     align-items:center!important;gap:8px!important;
   }
   .topbar .mart-header-navigation {display:contents!important}
-  .topbar .mart-mobile-home-title {display:none!important}
-  .topbar .mart-brand {
+  body:not(.home-page) .topbar .mart-brand {
     display:inline-flex!important;min-width:0!important;min-height:44px!important;
     margin:0 2px 0 0!important;visibility:visible!important;pointer-events:auto!important;
   }
@@ -6710,8 +6709,109 @@ html[data-mart] body.nvg-mart[data-page] #main .legal-detail-line+.legal-detail-
   .topbar #martQuickLeft {grid-area:1/2/2/3!important}
   .topbar #martQuickRight {grid-area:1/3/2/4!important}
   .topbar .mast-search {grid-area:2/1/3/-1!important}
-  #main .home-intro {display:block!important}
-  #main .home-intro h1 {font-size:clamp(20px,5.75vw,25px)!important}
+ }
+ /* The phone start screen has one title, two personal shortcuts and one
+    link per topic. Use the existing header when deep-linking to a section. */
+ @media screen and (max-width:780px), screen and (max-width:1100px) and (max-height:480px) {
+  html:is([data-initial-view=home],[data-reader-ready]) body.home-page .topbar {
+    & .mart-bar {
+      grid-template-columns:repeat(2,minmax(0,1fr))!important;
+      column-gap:var(--j-gap)!important;row-gap:11px!important;
+      padding-block:max(13px,env(safe-area-inset-top)) 13px!important;
+    }
+    & .mart-brand, & .top-actions, & .mart-services, & #martQuickRight {display:none!important}
+    & .mart-mobile-home-title {
+      display:block!important;grid-area:1/1/2/-1!important;margin:0!important;
+      min-width:0!important;letter-spacing:-.02em!important;color:var(--ink)!important;
+      font:600 clamp(21px,5.85vw,25px)/1.22 var(--j-font)!important;
+    }
+    & .mart-header-navigation {display:contents!important}
+    & #martQuickLeft {grid-area:2/1/3/2!important}
+    & #martHomePlan {display:flex!important;grid-area:2/2/3/3!important}
+    & .mast-search {grid-area:3/1/4/-1!important}
+    & .mart-shortcut {
+      width:auto!important;min-height:46px!important;font-size:clamp(14px,4vw,16px)!important;
+      gap:clamp(5px,1.9vw,9px)!important;white-space:normal!important;
+    }
+    & .mart-shortcut span {display:block!important}
+    & .mart-shortcut svg {width:22px!important;height:22px!important}
+  }
+  .home-page #main .home-intro {display:none!important}
+  .home-page .mart-home-panel {
+    border:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;
+  }
+  .home-page .mart-home-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    row-gap:clamp(10px,1.45svh,14px)!important;
+  }
+  .home-page .mart-home-grid .mart-tile {
+    flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+    padding:10px clamp(8px,2.7vw,15px)!important;gap:clamp(7px,2vw,11px)!important;
+    min-height:72px!important;min-height:clamp(64px,8.75svh,86px)!important;
+    font:400 clamp(15px,4.05vw,17px)/1.27 var(--j-font)!important;
+  }
+  .home-page .mart-home-grid .mart-tile svg {
+    width:clamp(22px,6.35vw,27px)!important;height:auto!important;aspect-ratio:1;flex:none!important;
+  }
+  .home-page .mart-home-grid .mart-tile span {
+    flex:1 1 0%!important;min-height:0!important;width:auto!important;text-wrap:balance;
+  }
+  @media (max-width:365px) {
+    html body.home-page .topbar .mart-header-navigation .mart-shortcut svg {width:19px!important;height:19px!important}
+    .home-page .mart-home-grid .mart-tile {padding-inline:7px!important;gap:6px!important;font-size:14px!important}
+  }
+  @media (max-width:539px) and (max-height:660px) {
+    .home-page .mart-home-grid {row-gap:9px!important}
+    .home-page .mart-home-grid .mart-tile {padding-block:6px!important;min-height:clamp(50px,9.3svh,64px)!important}
+  }
+  @media (min-width:610px) {
+    .home-page .mart-home-grid {grid-template-columns:repeat(3,minmax(0,1fr))!important}
+    .home-page .home-people {max-width:100%!important}
+  }
+  /* Four live tabs. The script-free document has its own six-column bar. */
+  #mobileNav {grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ }
+ @media screen and (min-width:540px) and (max-width:1100px) and (max-height:480px) {
+  .home-page {--phone-edge-l:max(14px,env(safe-area-inset-left));--phone-edge-r:max(14px,env(safe-area-inset-right))}
+  html:is([data-initial-view=home],[data-reader-ready]) body.home-page .topbar {
+    & .mart-bar {
+      width:100%!important;grid-template-columns:1fr repeat(2,clamp(146px,23vw,216px))!important;
+      padding:8px var(--phone-edge-r) 8px var(--phone-edge-l)!important;
+    }
+    & .mart-mobile-home-title {grid-area:1/1/2/2!important;font-size:20px!important}
+    & #martQuickLeft {grid-area:1/2/2/3!important}
+    & #martHomePlan {grid-area:1/3/2/4!important}
+    & .mart-shortcut {font-size:15px!important;min-height:44px!important;padding:6px!important}
+    & .mast-search {grid-area:2/1/3/-1!important;display:none!important}
+    & #searchSuggestions {width:100%!important;top:calc(100% + 10px)!important}
+  }
+  html[data-mart][data-reader-ready] body.home-page.mart-search-open .topbar .mast-search {display:block!important}
+  .home-page .workspace {padding:12px var(--phone-edge-r) calc(70px + env(safe-area-inset-bottom)) var(--phone-edge-l)!important}
+  .home-page .mart-home-grid {grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+  @container nvg-content (min-width:685px) {
+    .home-page .mart-home-grid {grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  }
+  .home-page .mart-home-grid .mart-tile {
+    min-height:58px!important;padding:7px 10px!important;gap:8px!important;font-size:15px!important;
+  }
+  .home-page .mart-home-grid .mart-tile svg {width:23px!important}
+  @media (max-width:609px) {
+    html[data-mart][data-template] body.home-page .topbar {
+      & .mart-bar {grid-template-columns:1fr repeat(2,128px)!important}
+      & .mart-mobile-home-title {font-size:18px!important}
+      & .mart-shortcut {font-size:14px!important;padding-inline:3px!important;gap:5px!important}
+      & .mart-shortcut svg {width:19px!important;height:19px!important}
+    }
+    .home-page .mart-home-grid .mart-tile {min-height:52px!important;padding:5px 7px!important;font-size:14px!important}
+  }
+  html[data-reader-ready]:not([data-screen-keyboard]) body.home-page:not(.modal-open):not(:has(dialog[open])) #mobileNav {
+    display:grid!important;position:fixed!important;inset:auto 0 0!important;z-index:105!important;
+    padding-inline:var(--phone-edge-l) var(--phone-edge-r)!important;background:var(--surface)!important;
+    border-top:1px solid var(--line)!important;
+  }
+  .home-page #mobileNav>:is(button,a) {min-height:44px!important;flex-direction:row!important;gap:8px!important}
+ }
+ @media screen and (max-width:780px) {
   .nvg-task-home {gap:16px!important}
   .nvg-home-footer {margin-top:14px!important;gap:4px!important}
   .nvg-home-footer .footer-links {max-width:100%!important}
@@ -6740,7 +6840,7 @@ html[data-mart] body.nvg-mart[data-page] #main .legal-detail-line+.legal-detail-
   .mart-more {bottom:calc(78px + env(safe-area-inset-bottom,0px))!important;border-radius:var(--j-frame)!important}
  }
  @media screen and (max-width:379px) {
-  .topbar .mart-header-navigation>.mart-shortcut svg {display:none!important}
+  body:not(.home-page) .topbar .mart-header-navigation>.mart-shortcut svg {display:none!important}
   .topbar .mart-brand strong {font-size:22px!important}
  }
  @media screen and (max-width:360px) {
@@ -8015,8 +8115,9 @@ html[data-mart] body.nvg-mart[data-page] #main .legal-detail-line+.legal-detail-
 </style><noscript><style>.topbar,.sidebar,.mobile-nav,.back-top{display:none!important}.workspace{margin:0!important;padding:0!important}.pb-fallback{display:block!important}</style></noscript><script data-portal-script="appearance">document.documentElement.dataset.initialView=(!location.hash||location.hash==='#home')?'home':'reader';try{const p=JSON.parse(localStorage.getItem('nvg-reader-v2')||'null');if(p){if(/^[a-z0-9-]+$/.test(p.theme||''))document.documentElement.dataset.theme=p.theme;if(['light','dark','system'].includes(p.mode))document.documentElement.dataset.mode=p.mode==='system'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):p.mode;}}catch{}</script></head>
 <body class="home-page nvg-mart nav-collapsed" data-page="home">
 <a href="#main" class="skip">Перейти к содержанию</a>
-<header class="topbar"><div class="mart-bar"><h1 class="mart-mobile-home-title">Наши врачи в Германии</h1><a href="#home" class="mart-brand" aria-label="НВГ — главная"><strong>НВГ</strong></a><div class="mart-header-navigation"><a href="#route" class="mart-shortcut" id="martQuickLeft" aria-label="Моя ситуация" title="Моя ситуация"><span>Моя ситуация</span></a>
+<header class="topbar"><div class="mart-bar"><h1 class="mart-mobile-home-title">Наши врачи в Германии</h1><a href="#home" class="mart-brand" aria-label="НВГ — главная"><strong>НВГ</strong></a><div class="mart-header-navigation"><a href="#route" class="mart-shortcut" id="martQuickLeft" aria-label="Моя ситуация" title="Моя ситуация"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6 7v8a4 4 0 0 0 4 4h6M10 5h5a3 3 0 0 1 0 6h-3"/></svg><span>Моя ситуация</span></a>
 <form class="mast-search" id="searchForm" role="search" autocomplete="off"><div class="mast-field"><button class="search-submit" type="submit" aria-label="Найти" id="searchSubmit"></button><input id="globalSearch" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" placeholder="Поиск" aria-label="Поиск" aria-controls="searchSuggestions" aria-expanded="false"><button type="button" aria-label="Очистить поиск" id="searchClear" hidden></button></div><div class="search-suggestions" id="searchSuggestions" aria-label="Подсказки поиска" hidden></div></form><a href="#document-plan" class="mart-shortcut" id="martQuickRight" aria-label="Собрать документы" title="Собрать документы"><span>Документы</span></a>
+<a class="mart-shortcut" id="martHomePlan" href="#route/plan" title="Мой план и отметки"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4.5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-13a2 2 0 0 0-2-2h-2"/><rect x="8" y="2.5" width="8" height="4" rx="1"/><path d="m8 14 2.5 2.5 5.5-6"/></svg><span>Мой план</span></a>
 <nav class="mart-services" aria-label="Быстрый доступ">
   <a class="mart-shortcut" href="#states" title="Федеральные земли" aria-label="Федеральные земли" data-symbol="map"></a>
   <a class="mart-shortcut" href="#templates" title="Шаблоны писем" aria-label="Шаблоны писем" data-symbol="mail"></a>
@@ -12517,7 +12618,6 @@ document.querySelector('.workspace').addEventListener('wheel',event=>{
 const martHeaderObserver=new ResizeObserver(()=>{document.documentElement.style.setProperty('--mart-header',document.querySelector('.topbar').getBoundingClientRect().height+'px');});martHeaderObserver.observe(document.querySelector('.topbar'));
 let martResize;window.addEventListener('resize',()=>{clearTimeout(martResize);martResize=setTimeout(martPrepareContent,160);});
 for(const link of document.querySelectorAll('.mart-services [data-symbol]'))link.innerHTML=icon(link.dataset.symbol);
-$('martQuickLeft').insertAdjacentHTML('afterbegin',icon('route'));
 $('martQuickRight').insertAdjacentHTML('afterbegin',icon('folder'));
 // Retired contact routes must not remain in suggestions or the indexed catalogue.
 for(let i=SEARCH.length-1;i>=0;i--)if(SEARCH[i].type==='experts'||SEARCH[i].href?.startsWith('#contacts'))SEARCH.splice(i,1);
