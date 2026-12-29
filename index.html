@@ -6737,9 +6737,6 @@ html[data-mart] body.nvg-mart[data-page] #main .legal-detail-line+.legal-detail-
     & .mart-shortcut svg {width:22px!important;height:22px!important}
   }
   .home-page #main .home-intro {display:none!important}
-  .home-page .mart-home-panel {
-    border:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;
-  }
   .home-page .mart-home-grid {
     grid-template-columns:repeat(2,minmax(0,1fr))!important;
     row-gap:clamp(10px,1.45svh,14px)!important;
@@ -6763,6 +6760,18 @@ html[data-mart] body.nvg-mart[data-page] #main .legal-detail-line+.legal-detail-
   @media (max-width:539px) and (max-height:660px) {
     .home-page .mart-home-grid {row-gap:9px!important}
     .home-page .mart-home-grid .mart-tile {padding-block:6px!important;min-height:clamp(50px,9.3svh,64px)!important}
+  }
+  /* Keep longer words intact inside the shared panel. */
+  @media (min-width:366px) and (max-width:389px), (min-width:610px) and (max-width:654px) {
+    .home-page .mart-home-grid .mart-tile {padding-inline:8px!important;gap:6px!important}
+  }
+  @container nvg-content (max-width:305px) {
+    .home-page .mart-home-grid {column-gap:8px!important}
+    .home-page .mart-home-grid .mart-tile {padding-inline:5px 4px!important;gap:4px!important}
+    .home-page .mart-home-grid .mart-tile svg {width:18px!important}
+  }
+  @media (max-width:539px) and (max-height:590px) {
+    .home-page .mart-home-grid .mart-tile {min-height:50px!important;padding-block:5px!important}
   }
   @media (min-width:610px) {
     .home-page .mart-home-grid {grid-template-columns:repeat(3,minmax(0,1fr))!important}
